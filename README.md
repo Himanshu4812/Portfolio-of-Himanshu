@@ -1,44 +1,47 @@
-# 🚀 Himanshu Kumar - Full Stack Developer Portfolio
+# Himanshu Kumar — Full Stack Developer Portfolio
 
-A modern, futuristic portfolio website showcasing my skills as a MERN Full Stack Developer. Built with cutting-edge technologies and featuring a cyberpunk-inspired design with smooth animations and interactive elements.
+A modern, futuristic portfolio showcasing my work as a MERN Full Stack Developer. Built with React, TypeScript and Vite, featuring a cyberpunk-inspired design, smooth Framer Motion animations and a terminal-style contact form.
 
-## ✨ Features
+Live: [portfolioofhimanshu.vercel.app](https://portfolioofhimanshu.vercel.app/)
 
-- **Futuristic UI Design**: Cyberpunk-inspired theme with neon colors, grid patterns, and terminal aesthetics
-- **Responsive Design**: Fully responsive across all devices and screen sizes
-- **Smooth Animations**: Powered by Framer Motion for fluid transitions and micro-interactions
-- **Interactive Elements**: Custom cursor, typewriter effects, and hover animations
-- **Contact Integration**: EmailJS-powered contact form for direct communication
-- **Performance Optimized**: Built with Vite for lightning-fast development and production builds
-- **Type-Safe**: Full TypeScript implementation for better code quality and developer experience
+## Features
 
-## 🛠️ Tech Stack
+- **Futuristic UI**: Cyberpunk theme with neon accents, grid patterns and terminal aesthetics
+- **Responsive**: Mobile navigation and layouts tuned for every breakpoint
+- **Motion**: Framer Motion transitions, scroll reveals and micro-interactions
+- **Accessible**: Keyboard skip link, focus-visible styles, ARIA labels, reduced-motion support
+- **Contact form**: EmailJS-powered with honeypot spam protection and best-effort auto-reply
+- **Performance**: Route-level lazy loading, local optimized project thumbnails, Vite production build
+- **Type-safe**: Strict TypeScript throughout
+
+## Tech Stack
 
 ### Frontend
-- **React 19** - Modern React with concurrent features
-- **TypeScript** - Type-safe JavaScript
-- **Vite** - Next-generation frontend tooling
-- **Tailwind CSS** - Utility-first CSS framework
-- **Framer Motion** - Production-ready motion library
-- **Lucide React** - Beautiful & consistent icon toolkit
+- **React 19** — modern React with concurrent features
+- **TypeScript** — type-safe JavaScript
+- **Vite 6** — build tool and dev server
+- **Tailwind CSS 3** — utility-first styling
+- **Framer Motion** — animation library
+- **Lucide React** — icon toolkit
+- **react-simple-typewriter** — hero typewriter effect
 
-### Backend & Tools
-- **EmailJS** - Client-side email sending service
-- **Axios** - HTTP client for API requests
-- **ESLint** - Code linting and formatting
-- **PostCSS** - CSS processing tool
+### Services & Tooling
+- **EmailJS** — client-side contact form delivery
+- **ESLint** — linting
+- **PostCSS** — CSS processing
+- **Vercel** — deployment platform
 
-### Development Tools
-- **Vite** - Build tool and dev server
-- **TypeScript** - Type checking
-- **ESLint** - Code quality
-- **Tailwind CSS** - Styling
-- **Netlify** - Deployment platform
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 portfolio/
+├── public/
+│   ├── projects/             # Optimized project thumbnails
+│   ├── favicon.svg
+│   ├── og.png                # Open Graph share image (1200x630)
+│   ├── resume.pdf
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── src/
 │   ├── components/
 │   │   ├── Hero.tsx          # Landing section with typewriter effect
@@ -47,108 +50,101 @@ portfolio/
 │   │   ├── Projects.tsx      # Featured projects showcase
 │   │   ├── TechStack.tsx     # Technology skills display
 │   │   ├── Contact.tsx       # Contact form with EmailJS
-│   │   ├── Navbar.tsx        # Navigation component
+│   │   ├── Navbar.tsx        # Responsive navigation
 │   │   ├── Footer.tsx        # Footer with social links
 │   │   ├── CustomCursor.tsx  # Interactive cursor animation
-│   │   └── EasterEgg.tsx     # Hidden interactive features
+│   │   └── EasterEgg.tsx     # Hidden interactive feature
 │   ├── App.tsx               # Main application component
 │   ├── main.tsx              # Application entry point
 │   ├── index.css             # Global styles and Tailwind imports
 │   └── vite-env.d.ts         # Vite type definitions
-├── public/                   # Static assets
-├── index.html                # HTML template
+├── index.html                # HTML template + SEO/Open Graph meta
 ├── package.json              # Dependencies and scripts
 ├── vite.config.ts            # Vite configuration
 ├── tailwind.config.js        # Tailwind CSS configuration
 ├── postcss.config.js         # PostCSS configuration
 ├── tsconfig.json             # TypeScript configuration
+├── tsconfig.strict.json      # Strict type-check config
 ├── eslint.config.js          # ESLint configuration
-└── netlify.toml              # Netlify deployment config
+├── netlify.toml              # Optional Netlify deploy config
+├── .env.example              # Required environment variables
+└── README.md
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 - Node.js (v18 or higher)
-- npm or yarn package manager
+- npm
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-username/portfolio.git
-   cd portfolio
+   git clone https://github.com/Himanshu4812/Portfolio-of-Himanshu.git
+   cd Portfolio-of-Himanshu
    ```
 
 2. **Install dependencies**
    ```bash
    npm install
-   # or
-   yarn install
    ```
 
-3. **Start development server**
+3. **Configure environment variables**
+
+   Copy `.env.example` to `.env` and add your EmailJS credentials:
+   ```bash
+   cp .env.example .env
+   ```
+
+4. **Start the development server**
    ```bash
    npm run dev
-   # or
-   yarn dev
    ```
 
-4. **Open your browser**
-   Navigate to `http://localhost:5173` to view the portfolio.
+   Open `http://localhost:5173`.
 
-## 📜 Available Scripts
+## Available Scripts
 
-- `npm run dev` - Start development server with hot reload
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build locally
-- `npm run lint` - Run ESLint for code quality checks
-- `npm run lint:strict` - Run strict ESLint checks
-- `npm run tsc:strict` - Run strict TypeScript checks
+- `npm run dev` — start the dev server with hot reload
+- `npm run build` — production build to `dist/`
+- `npm run preview` — preview the production build locally
+- `npm run lint` — run ESLint
+- `npm run tsc:strict` — run strict TypeScript checks
 
-## 🎨 Design Philosophy
+## Environment Variables
 
-This portfolio embraces a cyberpunk aesthetic with:
-- **Neon color scheme**: Cyan and green accents on dark backgrounds
-- **Terminal-inspired typography**: Monospace fonts for code-like feel
-- **Grid patterns**: Subtle background textures for depth
-- **Smooth animations**: Micro-interactions that enhance user experience
-- **Accessibility**: Proper contrast ratios and keyboard navigation
+The contact form requires the following variables (see `.env.example`):
 
-## 🌐 Deployment
+```
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_contact_template_id
+VITE_EMAILJS_AUTO_REPLY_TEMPLATE_ID=your_auto_reply_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
 
-The portfolio is configured for deployment on Netlify:
+Add the same variables in your hosting provider before deploying.
 
-1. **Build Command**: `npm run build`
-2. **Publish Directory**: `dist`
-3. **Node Version**: 18
+## Deployment
 
-### Environment Variables
+The site is deployed on **Vercel** at
+[portfolioofhimanshu.vercel.app](https://portfolioofhimanshu.vercel.app/).
 
-For the contact form to work, configure EmailJS credentials in your deployment environment.
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Node Version**: 18+
 
-## 🤝 Contributing
+A `netlify.toml` is included if you prefer Netlify, but the canonical URL and SEO metadata target the Vercel deployment.
 
-While this is a personal portfolio, suggestions and improvements are welcome! Please:
+## License
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+This project is proprietary and shared for portfolio/demonstration purposes. Please do not reuse the design or content without permission.
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 📞 Contact
+## Contact
 
 **Himanshu Kumar**
 - **Email**: himanshu91090@gmail.com
 - **LinkedIn**: https://www.linkedin.com/in/himanshu4812/
 - **GitHub**: https://github.com/Himanshu4812
 - **Portfolio**: https://portfolioofhimanshu.vercel.app/
----
-
-⭐ **Star this repo** if you found it helpful!
