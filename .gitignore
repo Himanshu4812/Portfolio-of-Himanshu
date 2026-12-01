@@ -4,21 +4,27 @@ node_modules/
 # Build output
 dist/
 
-# Environment files
+# Test output
+coverage/
+
+# Environment files (keep the example template tracked)
 .env
 .env.*
+!.env.example
 
 # Local editor and OS files
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db
+Desktop.ini
 
 # Logs and caches
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+*.log
 .vite/
 .cache/
 .eslintcache
 
+# Package managers (standardized on npm; package-lock.json is committed)
+yarn.lock
+pnpm-lock.yaml
