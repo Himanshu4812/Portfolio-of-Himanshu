@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Himanshu Kumar developer portfolio preview">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00ffcc" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050505" stop-opacity="0"/>
+      <stop offset="1" stop-color="#050505" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="#050505"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#fade)"/>
+  <circle cx="1040" cy="110" r="220" fill="#00ffcc" fill-opacity="0.06"/>
+  <circle cx="150" cy="610" r="180" fill="#00ff66" fill-opacity="0.05"/>
+
+  <g transform="translate(90,110)">
+    <rect width="1020" height="455" rx="18" fill="#0a0a0a" stroke="#1f2937" stroke-width="2"/>
+    <rect width="1020" height="52" rx="18" fill="#151515"/>
+    <rect y="34" width="1020" height="18" fill="#151515"/>
+    <circle cx="32" cy="26" r="7" fill="#ef4444"/>
+    <circle cx="58" cy="26" r="7" fill="#eab308"/>
+    <circle cx="84" cy="26" r="7" fill="#22c55e"/>
+    <text x="510" y="32" font-family="'Fira Code', monospace" font-size="16" fill="#6b7280" text-anchor="middle">guest@portfolio:~</text>
+
+    <text x="50" y="120" font-family="'Fira Code', monospace" font-size="28" fill="#00ff66">$ whoami</text>
+    <text x="50" y="178" font-family="'Space Grotesk', sans-serif" font-size="56" font-weight="700" fill="#ffffff">HIMANSHU KUMAR</text>
+    <text x="50" y="238" font-family="'Fira Code', monospace" font-size="28" fill="#00ffcc">$ role --current</text>
+    <text x="50" y="288" font-family="'Fira Code', monospace" font-size="32" fill="#00ffcc">Full Stack MERN Developer</text>
+    <text x="50" y="346" font-family="'Fira Code', monospace" font-size="21" fill="#9ca3af">&gt; Building scalable apps with futuristic UI</text>
+    <text x="50" y="386" font-family="'Fira Code', monospace" font-size="21" fill="#9ca3af">&gt; React · Next.js · Node · MongoDB · TypeScript</text>
+    <text x="50" y="430" font-family="'Fira Code', monospace" font-size="24" fill="#00ff66">_</text>
+  </g>
+</svg>

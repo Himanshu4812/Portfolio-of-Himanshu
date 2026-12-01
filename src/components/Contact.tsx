@@ -5,6 +5,7 @@ import emailjs from '@emailjs/browser';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [introText, setIntroText] = useState('');
   
@@ -23,6 +24,10 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Silently ignore submissions from bots that fill the hidden field.
+    if (honeypot) return;
+
     setStatus('sending');
     
     try {
@@ -38,17 +43,21 @@ const Contact = () => {
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY
       );
 
-      // 2. Send auto-reply to USER
-      await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_AUTO_REPLY_TEMPLATE_ID,
-        {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      );
+      // 2. Send auto-reply to USER (best-effort, never blocks success)
+      try {
+        await emailjs.send(
+          import.meta.env.VITE_EMAILJS_SERVICE_ID,
+          import.meta.env.VITE_EMAILJS_AUTO_REPLY_TEMPLATE_ID,
+          {
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+          },
+          import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        );
+      } catch (autoReplyError) {
+        console.warn('EmailJS auto-reply failed:', autoReplyError);
+      }
 
       setStatus('success');
       setFormData({ name: '', email: '', message: '' });
@@ -72,7 +81,7 @@ const Contact = () => {
           viewport={{ once: true }}
           className="text-3xl md:text-4xl font-bold font-mono text-white mb-12 flex items-center justify-center gap-4 text-center"
         >
-          <span className="text-neon-cyan">04.</span> Initiate Connection
+          <span className="text-neon-cyan">05.</span> Initiate Connection
         </motion.h2>
 
         <motion.div
@@ -108,15 +117,18 @@ const Contact = () => {
             <form onSubmit={handleSubmit} className="flex flex-col gap-6 relative z-10">
               {/* Name Input */}
               <div className="group flex flex-col md:flex-row md:items-center gap-2">
-                <label className="text-neon-green whitespace-nowrap flex items-center gap-2">
+                <label htmlFor="contact-name" className="text-neon-green whitespace-nowrap flex items-center gap-2">
                   <span className="text-neon-cyan">&gt;</span> enter_name:
                 </label>
                 <input 
+                  id="contact-name"
+                  name="name"
                   type="text" 
                   required
+                  autoComplete="name"
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
-                  className="bg-transparent border-none outline-none text-white flex-1 focus:ring-0 placeholder-gray-700 focus:text-neon-cyan transition-colors py-1"
+                  className="bg-transparent border-none outline-none text-white flex-1 focus-visible:ring-2 focus-visible:ring-neon-cyan/60 focus-visible:rounded placeholder-gray-700 focus:text-neon-cyan transition-colors py-1"
                   placeholder="[Type your name]"
                   disabled={status === 'sending' || status === 'success'}
                 />
@@ -124,15 +136,18 @@ const Contact = () => {
               
               {/* Email Input */}
               <div className="group flex flex-col md:flex-row md:items-center gap-2">
-                <label className="text-neon-green whitespace-nowrap flex items-center gap-2">
+                <label htmlFor="contact-email" className="text-neon-green whitespace-nowrap flex items-center gap-2">
                   <span className="text-neon-cyan">&gt;</span> enter_email:
                 </label>
                 <input 
+                  id="contact-email"
+                  name="email"
                   type="email" 
                   required
+                  autoComplete="email"
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  className="bg-transparent border-none outline-none text-white flex-1 focus:ring-0 placeholder-gray-700 focus:text-neon-cyan transition-colors py-1"
+                  className="bg-transparent border-none outline-none text-white flex-1 focus-visible:ring-2 focus-visible:ring-neon-cyan/60 focus-visible:rounded placeholder-gray-700 focus:text-neon-cyan transition-colors py-1"
                   placeholder="[Type your email]"
                   disabled={status === 'sending' || status === 'success'}
                 />
@@ -140,10 +155,12 @@ const Contact = () => {
               
               {/* Message Textarea */}
               <div className="group flex flex-col gap-2">
-                <label className="text-neon-green flex items-center gap-2">
+                <label htmlFor="contact-message" className="text-neon-green flex items-center gap-2">
                   <span className="text-neon-cyan">&gt;</span> message:
                 </label>
                 <textarea 
+                  id="contact-message"
+                  name="message"
                   required
                   rows={5}
                   value={formData.message}
@@ -154,8 +171,22 @@ const Contact = () => {
                 ></textarea>
               </div>
 
+              {/* Honeypot: hidden from humans, tempting to bots */}
+              <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                <label htmlFor="contact-company">Company</label>
+                <input
+                  id="contact-company"
+                  name="company"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
               {/* Status Messages & Submit Button */}
-              <div className="mt-4 flex flex-col items-start gap-4">
+              <div className="mt-4 flex flex-col items-start gap-4" role="status" aria-live="polite">
                 <AnimatePresence mode="wait">
                   {status === 'success' && (
                     <motion.div 

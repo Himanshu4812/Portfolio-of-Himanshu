@@ -46,20 +46,27 @@ const Hero = () => {
               <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform"></div>
             </a>
             
-            <a href="https://drive.google.com/file/d/1I53jSzmZ1lNuv1B1XpLinA9mZBiXh7cI/view?usp=sharing" className="group px-6 py-3 font-mono font-bold text-neon-green border border-neon-green rounded hover:bg-neon-green/10 hover:shadow-neon-green transition-all flex items-center gap-2">
-              <Download size={18} /> Download Resume
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              download="Himanshu-Kumar-Resume.pdf"
+              className="group px-6 py-3 font-mono font-bold text-neon-green border border-neon-green rounded hover:bg-neon-green/10 hover:shadow-neon-green transition-all flex items-center gap-2"
+            >
+              <Download size={18} aria-hidden="true" /> Download Resume
             </a>
           </div>
           
           <div className="flex gap-6">
             {[
-              { icon: <Github />, href: "https://github.com/Himanshu4812" },
-              { icon: <Linkedin />, href: "https://www.linkedin.com/in/himanshu4812/" },
-              { icon: <Mail />, href: "mailto:himanshu91090@gmail.com" }
-            ].map((social, idx) => (
+              { icon: <Github size={20} aria-hidden="true" />, href: "https://github.com/Himanshu4812", label: "GitHub profile" },
+              { icon: <Linkedin size={20} aria-hidden="true" />, href: "https://www.linkedin.com/in/himanshu4812/", label: "LinkedIn profile" },
+              { icon: <Mail size={20} aria-hidden="true" />, href: "mailto:himanshu91090@gmail.com", label: "Send an email" }
+            ].map((social) => (
               <a 
-                key={idx} 
+                key={social.label} 
                 href={social.href}
+                aria-label={social.label}
                 target="_blank"
                 rel="noreferrer"
                 className="text-gray-500 hover:text-neon-cyan hover:shadow-neon-cyan transition-all p-2 border border-gray-800 rounded-full hover:border-neon-cyan"

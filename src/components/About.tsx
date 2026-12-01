@@ -4,6 +4,11 @@ const About = () => {
   return (
     <section id="about" className="py-20 relative">
       <div className="max-w-4xl mx-auto px-6">
+        <h2 className="text-3xl md:text-4xl font-bold font-mono text-white mb-12 flex items-center gap-4">
+          <span className="text-neon-cyan">01.</span> About
+          <div className="h-[1px] bg-gray-800 flex-1"></div>
+        </h2>
+
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -1,8 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code2, Database, Worm, Globe, Leaf, Server, Atom, FileJson, GitBranch, MonitorSmartphone, Palette, Cpu } from 'lucide-react';
+import { Code2, Database, Worm, Globe, Leaf, Server, Atom, FileJson, GitBranch, MonitorSmartphone, Palette, Cpu, type LucideProps } from 'lucide-react';
 
-const skills = [
+type Skill = {
+  name: string;
+  icon: React.ReactElement<LucideProps>;
+  color: string;
+  border: string;
+};
+
+const skills: Skill[] = [
   { name: 'React.js', icon: <Atom />, color: 'text-[#61DAFB]', border: 'group-hover:border-[#61DAFB]' },
   { name: 'Node.js', icon: <Server />, color: 'text-[#339933]', border: 'group-hover:border-[#339933]' },
   { name: 'Express.js', icon: <Cpu />, color: 'text-gray-300', border: 'group-hover:border-gray-300' },
@@ -22,7 +29,7 @@ const TechStack = () => {
     <section id="tech" className="py-20 relative">
       <div className="max-w-6xl mx-auto px-6">
         <h2 className="text-3xl md:text-4xl font-bold font-mono text-white mb-12 flex items-center gap-4">
-          <span className="text-neon-cyan">01.</span> Tech Stack
+          <span className="text-neon-cyan">02.</span> Tech Stack
           <div className="h-[1px] bg-gray-800 flex-1"></div>
         </h2>
 
@@ -37,7 +44,7 @@ const TechStack = () => {
               className={`group p-6 rounded-lg bg-dark-card border border-gray-800 ${skill.border} hover:shadow-neon-cyan-hover transition-all duration-300 flex flex-col items-center justify-center gap-4 cursor-pointer`}
             >
               <div className={`${skill.color} transition-transform duration-300 group-hover:scale-110 group-hover:animate-pulse`}>
-                {React.cloneElement(skill.icon as React.ReactElement, { size: 40 } as any)}
+                {React.cloneElement(skill.icon, { size: 40 })}
               </div>
               <span className="font-mono text-sm text-gray-400 group-hover:text-white transition-colors">{skill.name}</span>
             </motion.div>
