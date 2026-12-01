@@ -35,6 +35,16 @@ const roles: Role[] = [
     ],
   },
   {
+    title: 'Frontend Developer Intern',
+    org: 'ApexPlanet Software Pvt Ltd',
+    period: 'May 2025 – Jul 2025',
+    points: [
+      'Built Math Quiz App using OpenTDB API.',
+      'Developed frontend UI and integrated RESTful APIs.',
+      'Collaborated with the team to ensure responsive and clean design.',
+    ],
+  },
+  {
     title: 'Full Stack Developer Intern',
     org: 'Unified Mentor Pvt Ltd',
     period: 'Apr 2025 – Jun 2025',
@@ -43,15 +53,6 @@ const roles: Role[] = [
       'Designed and integrated RESTful APIs following API-first architecture principles and third-party services, streamlining backend data flow',
       'Integrated backend with MongoDB for efficient data storage and retrieval',
       'Built scalable backend modules and gained experience in production-like environments',
-    ],
-  },
-  {
-    title: 'Frontend Developer Intern',
-    org: 'ApexPlanet Software Pvt Ltd',
-    points: [
-      'Built Math Quiz App using OpenTDB API.',
-      'Developed frontend UI and integrated RESTful APIs.',
-      'Collaborated with the team to ensure responsive and clean design.',
     ],
   },
 ];
